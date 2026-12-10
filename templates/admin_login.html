@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}ورود مدیر | Online Tether{% endblock %}
+{% block content %}
+<section class="login-wrap"><form class="panel login-form" method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <span class="eyebrow">پنل خصوصی</span><h1>ورود مدیریت</h1>
+  <label>نام کاربری<input name="username" autocomplete="username" required></label>
+  <label>رمز عبور<input type="password" name="password" autocomplete="current-password" required></label>
+  <button class="button primary full">ورود</button>
+</form></section>
+{% endblock %}
