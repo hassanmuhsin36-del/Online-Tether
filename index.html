@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Online Tether | خرید و فروش تتر{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <span class="eyebrow">ساده، سریع و شفاف</span>
+    <h1>خرید و فروش <em>تتر</em><br>با افغانی</h1>
+    <p>سفارش خود را آنلاین ثبت کنید. تیم Online Tether پس از بررسی اطلاعات با شما تماس می‌گیرد.</p>
+    <a class="button primary" href="#order">ثبت سفارش</a>
+  </div>
+  <div class="rate-card">
+    <div class="rate-head"><span class="coin">₮</span><div><b>نرخ امروز</b><small>USDT / AFN</small></div><span class="live">● آنلاین</span></div>
+    <div class="rate-line"><span>نرخ خرید از شما</span><strong>{{ sell_rate }} <small>AFN</small></strong></div>
+    <div class="rate-line"><span>نرخ فروش به شما</span><strong>{{ buy_rate }} <small>AFN</small></strong></div>
+    <small class="muted">نرخ نهایی هنگام تأیید سفارش توسط مدیریت تثبیت می‌شود.</small>
+  </div>
+</section>
+
+<section class="section-head"><div><span class="eyebrow">خدمات ما</span><h2>ثبت سفارش آنلاین</h2></div><p>نوع معامله را انتخاب و فرم را تکمیل کنید.</p></section>
+<section class="order-layout" id="order">
+  <form class="panel order-form" method="post" action="{{ url_for('create_order') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="switch">
+      <label><input type="radio" name="order_type" value="buy" checked><span>می‌خواهم تتر بخرم</span></label>
+      <label><input type="radio" name="order_type" value="sell"><span>می‌خواهم تتر بفروشم</span></label>
+    </div>
+    <label>مقدار تتر (USDT)<input id="amount" name="amount_usdt" type="number" min="0.01" max="1000000" step="0.01" placeholder="مثلاً 100" required></label>
+    <div class="estimate"><span>مبلغ تقریبی به افغانی</span><strong id="total">0.00 AFN</strong></div>
+    <div class="form-grid">
+      <label>نام کامل<input name="customer_name" maxlength="120" placeholder="نام شما" required></label>
+      <label>شماره تماس<input name="phone" maxlength="40" placeholder="07XXXXXXXX" required></label>
+    </div>
+    <label>روش پرداخت / دریافت
+      <select name="payment_method" required>
+        <option value="">انتخاب کنید</option><option>حواله بانکی</option><option>حساب‌پی</option><option>اتما / موبایل‌مانی</option><option>نقدی</option><option>سایر</option>
+      </select>
+    </label>
+    <label>آدرس کیف پول (در صورت نیاز)<input name="wallet_address" maxlength="150" placeholder="آدرس USDT شما"></label>
+    <label>یادداشت (اختیاری)<textarea name="note" maxlength="500" rows="3" placeholder="شبکه انتقال یا توضیحات دیگر"></textarea></label>
+    <button class="button primary full" type="submit">ثبت سفارش</button>
+    <small class="muted">ثبت فرم به معنی انجام معامله یا دریافت پول نیست. منتظر تأیید رسمی تیم باشید.</small>
+  </form>
+  <aside class="side-info">
+    <div class="info-icon">↗</div><h3>چگونه سفارش بدهم؟</h3>
+    <ol><li>خرید یا فروش را انتخاب کنید.</li><li>مقدار تتر و اطلاعات تماس را وارد کنید.</li><li>شماره سفارش را دریافت کنید.</li><li>پس از تماس و تأیید مدیر، معامله انجام می‌شود.</li></ol>
+    <div class="notice"><b>هشدار امنیتی</b><p>هرگز عبارت بازیابی، رمز کیف پول یا کلید خصوصی خود را برای کسی ارسال نکنید.</p></div>
+  </aside>
+</section>
+<section class="features" id="how">
+  <article><b>01</b><h3>نرخ شفاف</h3><p>نرخ خرید و فروش در صفحه اصلی نمایش داده می‌شود.</p></article>
+  <article><b>02</b><h3>پیگیری سفارش</h3><p>هر سفارش یک شماره اختصاصی برای پیگیری دارد.</p></article>
+  <article><b>03</b><h3>مدیریت انسانی</h3><p>سفارش‌ها پیش از انجام توسط مدیر بررسی می‌شوند.</p></article>
+</section>
+<script>
+const amount = document.getElementById("amount");
+const total = document.getElementById("total");
+const radios = document.querySelectorAll('input[name="order_type"]');
+const buyRate = Number("{{ buy_rate }}");
+const sellRate = Number("{{ sell_rate }}");
+function calculate() {
+  const type = document.querySelector('input[name="order_type"]:checked').value;
+  const rate = type === "buy" ? buyRate : sellRate;
+  const value = Math.max(0, Number(amount.value || 0) * rate);
+  total.textContent = value.toLocaleString("en-US", {minimumFractionDigits:2, maximumFractionDigits:2}) + " AFN";
+}
+amount.addEventListener("input", calculate);
+radios.forEach(r => r.addEventListener("change", calculate));
+calculate();
+</script>
+{% endblock %}
