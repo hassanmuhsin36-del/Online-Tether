@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Online Tether - ثبت سفارش خرید و فروش تتر">
+  <title>{% block title %}Online Tether{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="{{ url_for('index') }}">
+    <span class="brand-mark">₮</span>
+    <span><b>ONLINE TETHER</b><small>خرید و فروش آنلاین تتر</small></span>
+  </a>
+  <nav><a href="{{ url_for('index') }}">صفحه اصلی</a><a href="#how">راهنمای سفارش</a><a href="https://wa.me/" target="_blank" rel="noopener">تماس با ما</a></nav>
+</header>
+<main class="container">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}{% for category, message in messages %}<div class="alert {{ category }}">{{ message }}</div>{% endfor %}{% endif %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+<footer><span>© {{ site_name }} {{ 2026 }}</span><span>معاملات فقط پس از تأیید مدیر انجام می‌شود.</span><a href="{{ url_for('admin_login') }}">مدیریت</a></footer>
+</body>
+</html>
