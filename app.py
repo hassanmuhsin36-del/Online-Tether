@@ -85,6 +85,19 @@ def set_rate(key, value):
         item.value = str(value)
 
 @app.context_processor
+
+# Initialize database automatically when the app starts
+with app.app_context():
+    db.create_all()
+
+    if not Setting.query.filter_by(key="buy_rate").first():
+        set_rate("buy_rate", "70")
+
+    if not Setting.query.filter_by(key="sell_rate").first():
+        set_rate("sell_rate", "69")
+
+    db.session.commit()
+
 def inject_globals():
     return {"site_name": "Online Tether", "statuses": STATUSES}
 
