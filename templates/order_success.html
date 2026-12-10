@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}سفارش ثبت شد | Online Tether{% endblock %}
+{% block content %}
+<section class="success panel">
+  <div class="success-mark">✓</div><span class="eyebrow">ثبت موفق</span><h1>سفارش شما ثبت شد</h1>
+  <p>شماره سفارش خود را نگهداری کنید. مدیر پس از بررسی با شما تماس می‌گیرد.</p>
+  <div class="reference">{{ order.reference }}</div>
+  <div class="summary">
+    <div><span>نوع سفارش</span><b>{{ "خرید تتر" if order.order_type == "buy" else "فروش تتر" }}</b></div>
+    <div><span>مقدار</span><b>{{ order.amount_usdt }} USDT</b></div>
+    <div><span>نرخ ثبت‌شده</span><b>{{ order.rate_afn }} AFN</b></div>
+    <div><span>مبلغ تقریبی</span><b>{{ order.total_afn }} AFN</b></div>
+    <div><span>وضعیت</span><b>در انتظار بررسی</b></div>
+  </div>
+  <a class="button primary" href="{{ url_for('index') }}">بازگشت به صفحه اصلی</a>
+</section>
+{% endblock %}
